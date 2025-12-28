@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arfin Jahan - UI/UX Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f9f7f2;
+      --panel: #ffffff;
+      --ink: #1c1f2a;
+      --muted: #4a5363;
+      --accent: #2f8cf7;
+      --accent-soft: #e4f1ff;
+      --border: #e5e7ed;
+      --shadow: 0 12px 35px rgba(17, 26, 53, 0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 32px;
+    }
+    .page {
+      max-width: 1100px;
+      margin: 0 auto 48px;
+    }
+    .hero {
+      background: radial-gradient(circle at 20% 10%, #eaf3ff, #f9f7f2 45%), var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 18px;
+    }
+    .hero-text { display: grid; gap: 10px; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 4px 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+    .hero-visual { display: none; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin: 32px 0 12px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+    }
+    .section-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 120ms ease, box-shadow 120ms ease, background 160ms ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(47, 140, 247, 0.25);
+    }
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+      margin-top: 22px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(47, 140, 247, 0.08), rgba(47, 140, 247, 0));
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .copy-status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .embed {
+      position: relative;
+      padding-top: 72%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f4f6fa;
+    }
+    .embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    a { color: var(--accent); }
+    @media (max-width: 640px) {
+      body { padding: 20px; }
+      .hero { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">UI/UX Designer</div>
+        <h1>Arfin Jahan - Product Designer focused on thoughtful interfaces</h1>
+        <p class="lead">Concise overview of mobile and web work: component-driven redesigns, interaction studies, and visual polish. Explore live Figma files or download my CV.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="Arfin_Jahan_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+          <button class="btn btn-secondary" type="button" id="copy-email">Copy email</button>
+          <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        </div>
+        <div class="meta-row">
+          <span class="pill">Figma</span>
+          <span class="pill">Design Systems</span>
+          <span class="pill">Mobile & Web</span>
+          <span class="pill">Prototyping</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2 class="section-title">Selected Figma Projects</h2>
+      <p class="section-note">Embedded previews; open in Figma for full specs and comments.</p>
+    </div>
+
+    <section class="grid" aria-label="Figma projects">
+      <article class="card">
+        <h3>YouTube App Clone - Full Version</h3>
+        <p>End-to-end YouTube clone exploring navigation, feed density, and playback controls.</p>
+        <div class="card-meta">
+          <span class="pill">Mobile</span><span class="pill">Video UX</span>
+        </div>
+        <div class="embed">
+          <iframe loading="lazy" allowfullscreen
+            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FzmohmaRRzaR3jiB5Nd0XD6%2FPractice-Ostad%3Fnode-id%3D32-2%26t%3DDSpw7obcChxAoY33-1">
+          </iframe>
+        </div>
+      </article>
+      <article class="card">
+        <h3>MyGov BD App Case Study</h3>
+        <p>Case study for public service app flows with emphasis on clarity and trust.</p>
+        <div class="card-meta">
+          <span class="pill">Service Design</span><span class="pill">Accessibility</span>
+        </div>
+        <div class="embed">
+          <iframe loading="lazy" allowfullscreen
+            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F71YO23Q4ksYaWkHnf6ADQ1%2FUntitled%3Fnode-id%3D1-1139%26t%3DDRVqdtLA5eLtQuyc-1">
+          </iframe>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Coffee App - High Fidelity (Own Design)</h3>
+        <p>Brand-forward e-commerce experience with focus on browse-to-checkout speed.</p>
+        <div class="card-meta">
+          <span class="pill">E-commerce</span><span class="pill">Branding</span>
+        </div>
+        <div class="embed">
+          <iframe loading="lazy" allowfullscreen
+            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FX7uS1hFtjituui6WsLmJzE%2FCoffee-Shop-Home-Page%3Fnode-id%3D0-1%26t%3DYTWkWr8rZj1D8cdh-1">
+          </iframe>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Footer Design Set</h3>
+        <p>Five footer patterns; first four references and one original exploration.</p>
+        <div class="card-meta">
+          <span class="pill">UI Library</span><span class="pill">Patterns</span>
+        </div>
+        <div class="embed">
+          <iframe loading="lazy" allowfullscreen
+            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FlKmPM1TuEIS8QMJug4dqAb%2FFooter-Design_HW%3Fnode-id%3D0-1%26t%3D5eyRMUi3WTQdNC7v-1">
+          </iframe>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Neumorphism UI</h3>
+        <p>Soft UI experiment using neumorphic components and subtle elevation cues.</p>
+        <div class="card-meta">
+          <span class="pill">Concept</span><span class="pill">Visual</span>
+        </div>
+        <div class="embed">
+          <iframe loading="lazy" allowfullscreen
+            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FOtnOvc2u9xCBH22wz0NluH%2FNeumorphism-UI%3Fnode-id%3D0-1%26t%3DM1lcGlQ8nZkin8lY-1">
+          </iframe>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Messenger App - Components</h3>
+        <p>Chat app redesign using reusable components for faster iteration.</p>
+        <div class="card-meta">
+          <span class="pill">Components</span><span class="pill">Messaging</span>
+        </div>
+        <div class="embed">
+          <iframe loading="lazy" allowfullscreen
+            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FMyXgmWGZQMX2hFsTXde5Bb%2FAssignment--Messenger-App-%3Fnode-id%3D0-1%26t%3DSlwqYMy3bZOmuaaH-1">
+          </iframe>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Autolayout Card Design</h3>
+        <p>Autolayout study to keep marketing cards responsive across breakpoints.</p>
+        <div class="card-meta">
+          <span class="pill">Autolayout</span><span class="pill">Responsive</span>
+        </div>
+        <div class="embed">
+          <iframe loading="lazy" allowfullscreen
+            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FDhkYML3UTCn5yjaAgyaIhX%2FAutolayout-card-design-Assignment%3Fnode-id%3D12-14%26t%3DxaApnmOP0Ibczp9h-1">
+          </iframe>
+        </div>
+      </article>
+    </section>
+
+    <div class="footer">
+      Questions or feedback? Email <a href="mailto:arfin.jahan008@gmail.com">arfin.jahan008@gmail.com</a>.
+    </div>
+  </main>
+  <script>
+    (function () {
+      const email = "arfin.jahan008@gmail.com";
+      const copyBtn = document.getElementById("copy-email");
+      const status = document.getElementById("copy-status");
+      if (!copyBtn) return;
+      const setStatus = (msg) => {
+        if (status) {
+          status.textContent = msg;
+          setTimeout(() => { status.textContent = ""; }, 2500);
+        }
+      };
+      copyBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = email;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          setStatus("Email copied");
+        } catch (err) {
+          setStatus("Copy not available");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
